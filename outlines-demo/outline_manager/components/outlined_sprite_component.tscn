@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://d3e4847fdelij"]
+
+[ext_resource type="Script" uid="uid://cearcaay6mqok" path="res://outline_manager/components/outlined_sprite_component.gd" id="1_8yi5f"]
+
+[node name="OutlinedSpriteComponent" type="Node3D" unique_id=529803086]
+script = ExtResource("1_8yi5f")

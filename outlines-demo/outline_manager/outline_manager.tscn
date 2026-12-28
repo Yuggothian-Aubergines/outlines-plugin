@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://1rt7tfg8ophr"]
+
+[ext_resource type="Script" uid="uid://bt0mhylw5q2eo" path="res://outline_manager/outline_manager.gd" id="1_xycvn"]
+[ext_resource type="Script" uid="uid://d5yrhticd74c" path="res://stencil_based_outline_compositor_effect/stencil_based_outline_compositor_effect.gd" id="2_vvg0l"]
+
+[sub_resource type="CompositorEffect" id="CompositorEffect_6imha"]
+resource_local_to_scene = false
+resource_name = ""
+enabled = true
+effect_callback_type = 1
+access_resolved_color = false
+access_resolved_depth = true
+needs_motion_vectors = false
+needs_normal_roughness = false
+script = ExtResource("2_vvg0l")
+outline_color = Color(1.176, 0.842, 0, 0.627)
+secondary_color = Color(0.85490197, 0.64705884, 0.1254902, 0.42352942)
+thickness = 5
+glow = 1.0
+debug_output = true
+metadata/_custom_type_script = "uid://d5yrhticd74c"
+
+[node name="OutlineManager" type="Node" unique_id=243256080]
+script = ExtResource("1_xycvn")
+outline = SubResource("CompositorEffect_6imha")
