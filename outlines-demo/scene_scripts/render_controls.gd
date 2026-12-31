@@ -14,17 +14,19 @@ func cache_msaa() -> void:
 	$Label3D.text = "WorldEnvironment holds the effect, play around with settings.\n
 	Current MSAA: %s. Press 1 & 2 to change" % msaa
 
-## Press 1 to highlight a sprite group, press 2 to highlight a mesh group.
+## Key inputs to switch MSAA.
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.is_pressed() and not event.is_echo():
 		var key_event := event as InputEventKey
 		if key_event.keycode == KEY_1:
 			get_viewport().set_input_as_handled()
-			if get_viewport().msaa_3d > Viewport.MSAA_DISABLED:
-				get_viewport().msaa_3d -= 1
-				cache_msaa()
+			var msaa_int := get_viewport().msaa_3d
+			@warning_ignore("int_as_enum_without_cast")
+			get_viewport().msaa_3d = posmod((msaa_int - 1), Viewport.MSAA_MAX)
+			cache_msaa()
 		elif key_event.keycode == KEY_2:
 			get_viewport().set_input_as_handled()
-			if get_viewport().msaa_3d < Viewport.MSAA_MAX - 1:
-				get_viewport().msaa_3d += 1
-				cache_msaa()
+			var msaa_int := get_viewport().msaa_3d
+			@warning_ignore("int_as_enum_without_cast")
+			get_viewport().msaa_3d = (msaa_int + 1) % Viewport.MSAA_MAX
+			cache_msaa()

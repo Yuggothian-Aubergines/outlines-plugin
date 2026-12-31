@@ -84,13 +84,13 @@ func _on_outline_removed(object: OutlinedComponent) -> void:
 
 ## Turns off the effect when there are no objects remaining
 func clear_outline() -> void:
-		outline.enabled = false
-		outline.reset_focus_rect()
-		var camera := get_viewport().get_camera_3d()
-		if camera.compositor:
-			var effects : Array[CompositorEffect] = camera.compositor.compositor_effects
-			effects.erase(outline)
-			if effects.is_empty():
-				camera.compositor = null
-			else:
-				camera.compositor.compositor_effects = effects
+	outline.enabled = false
+	outline.reset_focus_rect()
+	var camera := get_viewport().get_camera_3d()
+	if camera.compositor:
+		var effects : Array[CompositorEffect] = camera.compositor.compositor_effects
+		effects.erase(outline)
+		if effects.is_empty():
+			camera.compositor = null
+		else:
+			camera.compositor.compositor_effects = effects

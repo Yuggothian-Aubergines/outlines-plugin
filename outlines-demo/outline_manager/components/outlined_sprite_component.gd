@@ -10,14 +10,32 @@ var sprites : Array[Sprite3D]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	var parent_sprite : Sprite3D = get_parent()
-	sprites.append(parent_sprite)
+	gather_nodes()
+	setup_materials()
+	super()
+
+## Updates the Sprites array to reflect the current state of the scene
+## Returns true if there are new Sprites whose materials need to be swapped
+func gather_nodes() -> bool:
+	var old_sprites := sprites.duplicate()
+	var new_appeared := false
+	var parent_sprite := get_parent()
+	var found_sprites : Array[Node] = [parent_sprite]
 	# NOTE If you're adding sprites at runtime, set their parent as their owner,
 	# otherwise find_children() won't find them
-	for child : Sprite3D in parent_sprite.find_children("*", "Sprite3D", true):
-		sprites.append(child)
+	found_sprites.append_array(parent_sprite.find_children("*", "Sprite3D", true))
+	for sprite : Sprite3D in found_sprites:
+		old_sprites.erase(sprite)
+		if not sprite in sprites:
+			sprites.append(sprite)
+			new_appeared = true
+	for sprite : Sprite3D in old_sprites:
+		sprites.erase(sprite)
+	return new_appeared
+
+## Sets up materials that will write to stencil
+func setup_materials() -> void:
 	for sprite : Sprite3D in sprites:
-		# Set up materials that will write to stencil
 		var material := StandardMaterial3D.new()
 		material.albedo_texture = sprite.texture
 		material.texture_repeat = false
@@ -40,12 +58,13 @@ func _ready() -> void:
 				SpriteBase3D.AlphaCutMode.ALPHA_CUT_HASH:
 					material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_HASH
 		sprite.material_override = material
-	super()
 
 ## Turns on stencil for the override materials, showing the outline
 func show_outline() -> void:
 	if is_outlined:
 		return
+	if gather_nodes(): # Repeat check in case scene composition changed
+		setup_materials()
 	for sprite : Sprite3D in sprites:
 		var material := sprite.material_override
 		material.set_stencil_mode(BaseMaterial3D.StencilMode.STENCIL_MODE_CUSTOM)

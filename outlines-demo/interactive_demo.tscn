@@ -72,7 +72,7 @@ material = SubResource("StandardMaterial3D_6iypd")
 [node name="TestScene" type="Node3D" unique_id=1118400950 node_paths=PackedStringArray("sprite_component", "mesh_component")]
 script = ExtResource("1_gsb1f")
 sprite_component = NodePath("StencilSprite5/OutlinedSpriteComponent")
-mesh_component = NodePath("StencilModel/OutlineMeshComponent")
+mesh_component = NodePath("StencilModel/OutlinedMeshComponent")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2023938680]
 environment = SubResource("Environment_r3fl7")
@@ -102,7 +102,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.094099, 0, -2.0734134)
 material_override = SubResource("StandardMaterial3D_wc5p8")
 mesh = SubResource("CylinderMesh_jka67")
 
-[node name="OutlineMeshComponent" parent="StencilModel" unique_id=1688501578 instance=ExtResource("5_gsb1f")]
+[node name="OutlinedMeshComponent" parent="StencilModel" unique_id=1688501578 instance=ExtResource("5_gsb1f")]
 
 [node name="StencilSprite5" type="Sprite3D" parent="." unique_id=563769940]
 transform = Transform3D(0.42845446, 0, -0.90356344, 0, 1, 0, 0.90356344, 0, 0.42845446, 0.66286397, 0.7021781, -0.15318263)

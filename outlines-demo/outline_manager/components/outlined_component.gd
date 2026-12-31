@@ -10,6 +10,14 @@ var is_outlined : bool = false
 func _ready() -> void:
 	hide_outline()
 
+## Extend when inheriting. For gathering the scene composition
+func gather_nodes() -> bool:
+	return false
+
+## Extend when inheriting. For swapping materials for stencil variants
+func setup_materials() -> void:
+	pass
+
 ## Adds this object to the compositor effect
 func show_outline() -> void:
 	if is_outlined:

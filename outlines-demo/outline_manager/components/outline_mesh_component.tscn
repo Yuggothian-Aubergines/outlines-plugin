@@ -2,5 +2,5 @@
 
 [ext_resource type="Script" uid="uid://r7wg15tljkqv" path="res://outline_manager/components/outlined_mesh_component.gd" id="1_vlkvv"]
 
-[node name="OutlineMeshComponent" type="Node3D" unique_id=1688501578]
+[node name="OutlinedMeshComponent" type="Node3D" unique_id=1688501578]
 script = ExtResource("1_vlkvv")
